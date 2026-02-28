@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-brand-primary: #4b11a8;
+    --color-brand-secondary: #00c7b7;
+    --color-ui-bg: #f8f9fa;
+    --color-ui-card: #ffffff;
+    --color-ui-border: #e5e7eb;
+    --color-text-main: #111827;
+    --color-text-muted: #6b7280;
+  }
+
+  .dark {
+    --color-brand-primary: #6c47ff; /* Brighter purple for dark mode */
+    --color-brand-secondary: #00e0ce;
+    --color-ui-bg: #111827; /* Gray 900 */
+    --color-ui-card: #1f2937; /* Gray 800 */
+    --color-ui-border: #374151; /* Gray 700 */
+    --color-text-main: #f9fafb; /* Gray 50 */
+    --color-text-muted: #9ca3af; /* Gray 400 */
+  }
+
+  body {
+    @apply bg-ui-bg text-ui-text-main font-sans antialiased transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .snyk-card {
+    @apply bg-ui-card border border-ui-border rounded-lg shadow-card p-6 transition-all duration-200;
+  }
+  
+  .snyk-card:hover {
+    @apply shadow-card-hover;
+  }
+  
+  .snyk-button {
+    @apply px-4 py-2 bg-brand-primary text-white font-medium rounded-md hover:opacity-90 transition-all duration-200 shadow-sm;
+  }
+
+  .snyk-button-secondary {
+    @apply px-4 py-2 bg-ui-card border border-ui-border text-ui-text-main font-medium rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-200 shadow-sm;
+  }
+
+  .snyk-input {
+    @apply bg-ui-card border border-ui-border text-ui-text-main px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-[#4b11a8]/20 dark:focus:ring-[#6c47ff]/20 focus:border-brand-primary w-full transition-all duration-200;
+  }
+
+  .snyk-badge {
+    @apply px-2.5 py-0.5 rounded-full text-xs font-medium inline-flex items-center;
+  }
+  
+  .snyk-badge-high {
+    @apply bg-status-danger/10 text-status-danger border border-status-danger/20;
+  }
+  
+  .snyk-badge-medium {
+    @apply bg-status-warning/10 text-status-warning border border-status-warning/20;
+  }
+  
+  .snyk-badge-low {
+    @apply bg-status-info/10 text-status-info border border-status-info/20;
+  }
+  
+  .snyk-badge-success {
+    @apply bg-status-success/10 text-status-success border border-status-success/20;
+  }
+}
+
+/* Custom Scrollbar - Clean */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}

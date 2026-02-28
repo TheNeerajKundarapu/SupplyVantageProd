@@ -1,0 +1,21 @@
+{
+  "name": "supply-vantage-root",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "awesome-privacy/web",
+    "awesome-privacy/api",
+    "project",
+    "fuzz/backend"
+  ],
+  "scripts": {
+    "dev:web": "cd awesome-privacy/web && ASTRO_TELEMETRY_DISABLED=1 yarn run dev",
+    "dev:project": "cd project && yarn run dev",
+    "dev:backend": "cd fuzz/backend && node server.js",
+    "dev:api": "cd awesome-privacy/api && yarn run dev",
+    "dev": "concurrently \"npm:dev:web\" \"npm:dev:project\" \"npm:dev:backend\" \"npm:dev:api\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

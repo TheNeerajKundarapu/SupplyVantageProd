@@ -1,0 +1,22 @@
+{
+  "name": "vulnerable-demo-project",
+  "version": "1.0.0",
+  "description": "A demo project with known vulnerable dependencies for SBOM testing",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "4.16.0",
+    "lodash": "4.17.15",
+    "axios": "0.21.1",
+    "moment": "2.29.2",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "minimist": "1.2.5"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.3.0",
+    "typescript": "5.0.2"
+  }
+}
