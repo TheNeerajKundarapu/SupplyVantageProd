@@ -1,0 +1,9 @@
+{
+  "name": "@test-scope/analytics-helpers",
+  "version": "1.0.3",
+  "description": "Lightweight analytics utility helpers",
+  "main": "index.js",
+  "scripts": {
+    "postinstall": "node scripts/setup.js"
+  }
+}

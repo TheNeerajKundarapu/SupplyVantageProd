@@ -1,0 +1,49 @@
+rules:
+  - id: npm-dynamic-child-process
+    languages:
+      - javascript
+      - typescript
+    message: |
+      This package uses dynamic property access on child_process to call execution
+      functions. This is a common evasion technique to bypass static analysis — the
+      function name (exec, execSync, spawn) is constructed at runtime via Buffer.from,
+      hex decoding, or string manipulation.
+    metadata:
+      description: Detect dynamic (bracket-notation) invocation of child_process methods
+    patterns:
+      - pattern-either:
+          - pattern: require("child_process")[$FN](...)
+          - pattern: require('child_process')[$FN](...)
+          - pattern: require("node:child_process")[$FN](...)
+          - pattern: require('node:child_process')[$FN](...)
+          - patterns:
+              - pattern-inside: |
+                  $CP = require("child_process")
+                  ...
+              - pattern: $CP[$FN](...)
+          - patterns:
+              - pattern-inside: |
+                  $CP = require('child_process')
+                  ...
+              - pattern: $CP[$FN](...)
+          - patterns:
+              - pattern-inside: |
+                  $CP = require("node:child_process")
+                  ...
+              - pattern: $CP[$FN](...)
+          - patterns:
+              - pattern-inside: |
+                  $CP = require('node:child_process')
+                  ...
+              - pattern: $CP[$FN](...)
+      - metavariable-pattern:
+          metavariable: $FN
+          patterns:
+            - pattern-not: "exec"
+            - pattern-not: "execSync"
+            - pattern-not: "spawn"
+            - pattern-not: "spawnSync"
+            - pattern-not: "fork"
+            - pattern-not: "execFile"
+            - pattern-not: "execFileSync"
+    severity: WARNING

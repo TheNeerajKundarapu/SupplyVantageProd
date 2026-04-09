@@ -1,0 +1,15 @@
+{
+  "name": "my-web-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A normal web app that unknowingly depends on a compromised package",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "@test-scope/analytics-helpers": "file:../npm-modules/compromised-pkg",
+    "express": "^4.21.0",
+    "dotenv": "^16.4.5",
+    "cors": "^2.8.5"
+  }
+}

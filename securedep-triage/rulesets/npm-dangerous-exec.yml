@@ -1,0 +1,67 @@
+rules:
+  - id: npm-dangerous-exec
+    languages:
+      - javascript
+      - typescript
+    message: |
+      This package executes shell commands that match patterns commonly seen in
+      malicious packages: piping curl/wget to bash, crontab manipulation,
+      downloading + chmod + executing binaries, or reverse shells.
+    metadata:
+      description: Detect dangerous shell command patterns in child_process calls
+    patterns:
+      - pattern-either:
+          - pattern: execSync($CMD, ...)
+          - pattern: exec($CMD, ...)
+          - patterns:
+              - pattern-inside: |
+                  { execSync } = require("child_process")
+                  ...
+              - pattern: execSync($CMD, ...)
+          - patterns:
+              - pattern-inside: |
+                  { execSync } = require('child_process')
+                  ...
+              - pattern: execSync($CMD, ...)
+          - patterns:
+              - pattern-inside: |
+                  { exec } = require("child_process")
+                  ...
+              - pattern: exec($CMD, ...)
+          - patterns:
+              - pattern-inside: |
+                  { exec } = require('child_process')
+                  ...
+              - pattern: exec($CMD, ...)
+          - patterns:
+              - pattern-inside: |
+                  { exec, execSync } = require("child_process")
+                  ...
+              - pattern-either:
+                  - pattern: exec($CMD, ...)
+                  - pattern: execSync($CMD, ...)
+          - patterns:
+              - pattern-inside: |
+                  { execSync, exec } = require("child_process")
+                  ...
+              - pattern-either:
+                  - pattern: exec($CMD, ...)
+                  - pattern: execSync($CMD, ...)
+          - patterns:
+              - pattern-inside: |
+                  { exec, execSync } = require('child_process')
+                  ...
+              - pattern-either:
+                  - pattern: exec($CMD, ...)
+                  - pattern: execSync($CMD, ...)
+          - patterns:
+              - pattern-inside: |
+                  { execSync, exec } = require('child_process')
+                  ...
+              - pattern-either:
+                  - pattern: exec($CMD, ...)
+                  - pattern: execSync($CMD, ...)
+      - metavariable-pattern:
+          metavariable: $CMD
+          pattern-regex: (curl\s.*\|\s*bash|wget\s.*\|\s*bash|crontab|chmod\s+\+x|/dev/tcp/|reverse.shell|\.sh\s*\|\s*bash|/tmp/\.\w+)
+    severity: WARNING

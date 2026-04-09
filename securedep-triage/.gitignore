@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+dist/
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+
+# Generated reports
+.securedep/
+supply-chain-risk-report.md
+supply-chain-risk-report.json
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+Performance/.venv/
+
+# Generated test/benchmark output
+Performance/results*.csv
+benchmark/results/

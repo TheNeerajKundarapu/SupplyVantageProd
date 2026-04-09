@@ -1,0 +1,57 @@
+rules:
+  - id: npm-fetch-eval
+    languages:
+      - javascript
+      - typescript
+    message: |
+      This package fetches remote content via HTTP and passes it to eval() or
+      Function(). This is a classic remote code execution pattern — the attacker
+      controls what code runs by serving a malicious payload at the URL.
+    metadata:
+      description: Detect HTTP fetch followed by eval of response body
+    mode: taint
+    pattern-sources:
+      - pattern-either:
+          - patterns:
+              - pattern-inside: |
+                  $HTTP = require("http")
+                  ...
+              - pattern-either:
+                  - pattern: $HTTP.get(...)
+                  - pattern: $HTTP.request(...)
+          - patterns:
+              - pattern-inside: |
+                  $HTTP = require('http')
+                  ...
+              - pattern-either:
+                  - pattern: $HTTP.get(...)
+                  - pattern: $HTTP.request(...)
+          - patterns:
+              - pattern-inside: |
+                  $HTTP = require("https")
+                  ...
+              - pattern-either:
+                  - pattern: $HTTP.get(...)
+                  - pattern: $HTTP.request(...)
+          - patterns:
+              - pattern-inside: |
+                  $HTTP = require('https')
+                  ...
+              - pattern-either:
+                  - pattern: $HTTP.get(...)
+                  - pattern: $HTTP.request(...)
+          - pattern: http.get(...)
+          - pattern: http.request(...)
+          - pattern: https.get(...)
+          - pattern: https.request(...)
+          - pattern: fetch(...)
+    pattern-sinks:
+      - pattern-either:
+          - pattern: eval(...)
+          - pattern: new Function(...)
+          - patterns:
+              - pattern-inside: |
+                  $FN = new Function(...)
+                  ...
+              - pattern: $FN(...)
+    severity: WARNING
