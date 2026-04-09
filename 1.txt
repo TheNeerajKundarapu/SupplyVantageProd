@@ -1,0 +1,36 @@
+# SupplyVantage: Technical "How it Works" Script
+
+## 1. System Architecture Overview
+"SupplyVantage is built on a modern, decoupled architecture. The frontend is a high-performance **React** application, while the backend is powered by a **Node.js/Express** server that handles heavy-duty security analysis and external tool orchestration."
+
+## 2. Frontend: The Security UI
+"The frontend uses **Tailwind CSS** for its premium, responsive design. We've implemented a custom theme management system and a robust routing architecture using **React Router**. Key components like the **Attack Map** leverage iframe encapsulation to bring in real-time global telemetry without compromising the main application's performance."
+
+## 3. Backend: The Analysis Engine
+"The heart of SupplyVantage is the **Node.js Backend**. It handles several critical functions:"
+
+### A. Vulnerability Intelligence
+"The system maintains a multi-source vulnerability catalog. It consumes data from:
+*   **Static JSON catalogs** for known library issues.
+*   **CSV Data Sources:** Specifically, it ingest [sbom_vulnerability_data.csv](file:///Users/testuser/Desktop/SupplyVantage/project/sbom_vulnerability_data.csv) to provide tailored vulnerability insights.
+*   **Live CVE Feeds:** It makes real-time requests to the `cve.circl.lu` API to ensure the dashboard always shows the latest threats."
+
+### B. Intelligent Dependency Analysis
+"When you import a project, the backend doesn't just look for names. It uses the `semver` library to perform intelligent version range matching. It parses [package.json](file:///Users/testuser/Desktop/SupplyVantage/package.json), `requirements.txt`, and even `go.mod` files to extract dependencies and compare them against our intelligence database to find exact vulnerability matches."
+
+### C. Security Tool Orchestration
+"SupplyVantage acts as a wrapper for industry-standard security tools. Using the `child_process` module, the backend orchestrates tools like:
+*   **Subfinder** for subdomain discovery.
+*   **Gobuster** for directory fuzzing.
+*   **Katana** for web crawling.
+The results are streamed in real-time back to the frontend using standard Node streams, providing instant feedback to the user."
+
+## 4. Data Flow: From Upload to Report
+"The data flow is seamless:
+1.  **Frontend** sends a Git URL or file buffer to the backend via a POST request.
+2.  **Backend** parses the manifest and runs the comparison engine.
+3.  **Intelligence** is attached (CVE IDs, CVSS scores, remediation steps).
+4.  **Frontend** renders this into an interactive table and allows for one-click **PDF generation** using `jspdf` and `jspdf-autotable`."
+
+## 5. Security & Privacy
+"By using a decoupled API architecture, we ensure that sensitive scan data is handled securely on the server-side, while the client-side remains lightweight and fast. The entire system is designed for both defensive monitoring and proactive vulnerability management."

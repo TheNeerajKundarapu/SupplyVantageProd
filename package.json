@@ -6,14 +6,16 @@
     "awesome-privacy/web",
     "awesome-privacy/api",
     "project",
-    "fuzz/backend"
+    "fuzz/backend",
+    "securedep-triage"
   ],
   "scripts": {
     "dev:web": "cd awesome-privacy/web && ASTRO_TELEMETRY_DISABLED=1 yarn run dev",
     "dev:project": "cd project && yarn run dev",
     "dev:backend": "cd fuzz/backend && node server.js",
     "dev:api": "cd awesome-privacy/api && yarn run dev",
-    "dev": "concurrently \"npm:dev:web\" \"npm:dev:project\" \"npm:dev:backend\" \"npm:dev:api\""
+    "dev:securedep": "cd securedep-triage && PORT=3005 npm run web",
+    "dev": "concurrently \"npm:dev:web\" \"npm:dev:project\" \"npm:dev:backend\" \"npm:dev:api\" \"npm:dev:securedep\""
   },
   "devDependencies": {
     "concurrently": "^8.2.2"

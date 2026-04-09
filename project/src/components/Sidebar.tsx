@@ -1,4 +1,3 @@
-import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { 
   LayoutDashboard, 
@@ -11,7 +10,7 @@ import {
   Bolt,
   Bug,
   ChevronRight,
-  FileText
+  Package
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -25,7 +24,7 @@ const Sidebar = ({ isCollapsed, onToggle }: SidebarProps) => {
     { path: '/attack-map', icon: Globe, label: 'Attack Map' },
     { path: '/privacy-tools', icon: Bolt, label: 'Privacy Tools' },
     { path: '/osint', icon: Search, label: 'OSINT Tools' },
-    { path: '/sbom', icon: FileText, label: 'SBOM Manager' },
+    { path: '/securedep', icon: Package, label: 'SecureDep Agent' },
     { path: '/web-enum', icon: Bug, label: 'Web Enumeration' },
     { path: '/threat-intel', icon: AlertTriangle, label: 'Threat Intel' },
     { path: '/secure-coding', icon: Bug, label: 'Cyber Security COC' },

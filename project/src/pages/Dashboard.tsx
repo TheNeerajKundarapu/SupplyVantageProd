@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Clock, 
-  MapPin, 
-  Shield, 
-  AlertTriangle, 
-  ExternalLink, 
-  Lightbulb, 
-  Globe, 
+import {
+  Clock,
+  MapPin,
+  Shield,
+  AlertTriangle,
+  ExternalLink,
+  Lightbulb,
+  Globe,
   Activity,
   Server,
   Search,
@@ -132,7 +132,7 @@ const Dashboard = () => {
       {/* Header & Clock */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-ui-border pb-6 gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-ui-text-main tracking-tight">Banshee XDR <span className="text-brand-primary">Dashboard</span></h1>
+          <h1 className="text-3xl font-bold text-ui-text-main tracking-tight">Supply Vantage <span className="text-brand-primary">Dashboard</span></h1>
           <p className="text-ui-text-muted mt-1 flex items-center">
             <Shield className="w-4 h-4 mr-2 text-brand-secondary" />
             Advanced Threat Detection & Response System
@@ -198,11 +198,11 @@ const Dashboard = () => {
               </div>
             </div>
           ) : (
-             <div className="animate-pulse space-y-3">
-               <div className="h-4 bg-ui-bg rounded w-3/4"></div>
-               <div className="h-4 bg-ui-bg rounded w-1/2"></div>
-               <div className="h-4 bg-ui-bg rounded w-2/3"></div>
-             </div>
+            <div className="animate-pulse space-y-3">
+              <div className="h-4 bg-ui-bg rounded w-3/4"></div>
+              <div className="h-4 bg-ui-bg rounded w-1/2"></div>
+              <div className="h-4 bg-ui-bg rounded w-2/3"></div>
+            </div>
           )}
         </div>
       </div>
@@ -231,7 +231,7 @@ const Dashboard = () => {
 
         {/* Latest CVEs (Hover Effect) */}
         <div className="lg:col-span-2 relative group">
-          <div 
+          <div
             className="bg-ui-card rounded-lg border border-ui-border p-6 shadow-sm h-full flex flex-col justify-center items-center transition-all duration-300 group-hover:shadow-md cursor-pointer relative overflow-hidden"
             onMouseEnter={() => setShowCVEs(true)}
             onMouseLeave={() => setShowCVEs(false)}
@@ -307,9 +307,9 @@ const Dashboard = () => {
               <ul className="space-y-3">
                 {category.tools.map((tool, toolIdx) => (
                   <li key={toolIdx}>
-                    <a 
-                      href={tool.url} 
-                      target="_blank" 
+                    <a
+                      href={tool.url}
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="group block"
                     >
@@ -335,7 +335,7 @@ const Dashboard = () => {
       <div className="bg-yellow-50 dark:bg-yellow-900/10 border border-yellow-200 dark:border-yellow-900/30 rounded-lg p-4 flex items-start mt-8">
         <AlertTriangle className="w-5 h-5 text-yellow-600 dark:text-yellow-500 mr-3 flex-shrink-0 mt-0.5" />
         <p className="text-sm text-yellow-800 dark:text-yellow-400">
-          <strong>Disclaimer:</strong> This dashboard uses free public APIs. Some advanced tools require authentication. 
+          <strong>Disclaimer:</strong> This dashboard uses free public APIs. Some advanced tools require authentication.
           Please use ethically and for learning & defense only. Unauthorized scanning of targets without permission is illegal.
         </p>
       </div>

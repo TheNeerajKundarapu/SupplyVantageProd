@@ -12,6 +12,7 @@ import COC from './pages/SecureCoding';
 import WebEnum from './pages/Enumeration';
 import Support from './pages/Support';
 import SBOM from './pages/SBOM';
+import SecureDepTriage from './pages/SecureDepTriage';
 import { NotificationProvider } from './context/NotificationContext';
 
 function App() {
@@ -89,6 +90,7 @@ function App() {
                       <Route path="/attack-map" element={<AttackMap />} />
                       <Route path="/osint" element={<OsintTools />} />
                       <Route path="/sbom" element={<SBOM />} />
+                      <Route path="/securedep" element={<SecureDepTriage />} />
                       <Route path="/web-enum" element={<WebEnum />} />
                       <Route path="/threat-intel" element={<ThreatIntel />} />
                       <Route path="/secure-coding" element={<COC />} />
