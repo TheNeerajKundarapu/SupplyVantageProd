@@ -88,7 +88,7 @@ const SecureDepTriage = () => {
     try {
       addLog({ type: 'log', message: `Uploading ${file.name} to SecureDep AI pipeline...` });
       
-      const res = await fetch('http://localhost:3005/api/analyze', {
+      const res = await fetch(`${import.meta.env.VITE_SECUREDEP_API_URL || import.meta.env.VITE_API_URL || 'http://localhost:3005'}/api/analyze`, {
         method: 'POST',
         body: formData,
       });
@@ -108,7 +108,7 @@ const SecureDepTriage = () => {
   const listenToStream = (id: string) => {
     if (eventSourceRef.current) eventSourceRef.current.close();
     
-    const es = new EventSource(`http://localhost:3005/api/stream/${id}`);
+    const es = new EventSource(`${import.meta.env.VITE_SECUREDEP_API_URL || import.meta.env.VITE_API_URL || 'http://localhost:3005'}/api/stream/${id}`);
     eventSourceRef.current = es;
 
     es.addEventListener('step', (e) => {
@@ -238,7 +238,7 @@ const SecureDepTriage = () => {
 
   const downloadHtmlReport = () => {
     if (!sessionId) return;
-    window.open(`http://localhost:3005/api/report/${sessionId}`, '_blank');
+    window.open(`${import.meta.env.VITE_SECUREDEP_API_URL || import.meta.env.VITE_API_URL || 'http://localhost:3005'}/api/report/${sessionId}`, '_blank');
   };
 
   const compromisedCount = results.filter(r => r.verdict === 'COMPROMISED').length;
